@@ -88,7 +88,8 @@ struct ActivityCardView: View {
             averageHeartrate: 154,
             maxHeartrate: 171,
             averageSpeed: 3.34,
-            averageWatts: nil
+            averageWatts: nil,
+            map: nil
         )
     )
     .padding()

@@ -1,3 +1,4 @@
+import CoreLocation
 import SwiftUI
 
 struct ActivityDetailView: View {
@@ -11,10 +12,19 @@ struct ActivityDetailView: View {
         detail ?? activity
     }
 
+    private var routeCoordinates: [CLLocationCoordinate2D] {
+        guard let polyline = displayed.routePolyline else { return [] }
+        return PolylineDecoder.decode(polyline)
+    }
+
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 18) {
                 ActivityCardView(activity: displayed)
+
+                if routeCoordinates.count >= 2 {
+                    ActivityRouteMapView(coordinates: routeCoordinates)
+                }
 
                 VStack(alignment: .leading, spacing: 10) {
                     Text("Description")
@@ -93,7 +103,8 @@ struct ActivityDetailView: View {
                 averageHeartrate: 154,
                 maxHeartrate: 171,
                 averageSpeed: 3.34,
-                averageWatts: nil
+                averageWatts: nil,
+                map: nil
             )
         )
     }

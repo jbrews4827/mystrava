@@ -36,6 +36,24 @@ struct StravaAthlete: Decodable {
     let id: Int
 }
 
+struct StravaMap: Decodable, Hashable {
+    let id: String?
+    let polyline: String?
+    let summaryPolyline: String?
+
+    enum CodingKeys: String, CodingKey {
+        case id, polyline
+        case summaryPolyline = "summary_polyline"
+    }
+
+    var routePolyline: String? {
+        let detailed = polyline?.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
+        if !detailed.isEmpty { return detailed }
+        let summary = summaryPolyline?.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
+        return summary.isEmpty ? nil : summary
+    }
+}
+
 struct StravaActivity: Decodable, Identifiable, Hashable {
     let id: Int
     let name: String
@@ -52,9 +70,10 @@ struct StravaActivity: Decodable, Identifiable, Hashable {
     let maxHeartrate: Double?
     let averageSpeed: Double?
     let averageWatts: Double?
+    let map: StravaMap?
 
     enum CodingKeys: String, CodingKey {
-        case id, name, description, distance, type
+        case id, name, description, distance, type, map
         case movingTime = "moving_time"
         case elapsedTime = "elapsed_time"
         case totalElevationGain = "total_elevation_gain"
@@ -74,6 +93,10 @@ struct StravaActivity: Decodable, Identifiable, Hashable {
     var trimmedDescription: String? {
         let text = description?.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
         return text.isEmpty ? nil : text
+    }
+
+    var routePolyline: String? {
+        map?.routePolyline
     }
 }
 

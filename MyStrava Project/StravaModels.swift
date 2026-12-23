@@ -39,6 +39,7 @@ struct StravaAthlete: Decodable {
 struct StravaActivity: Decodable, Identifiable, Hashable {
     let id: Int
     let name: String
+    let description: String?
     let distance: Double
     let movingTime: Int
     let elapsedTime: Int
@@ -53,7 +54,7 @@ struct StravaActivity: Decodable, Identifiable, Hashable {
     let averageWatts: Double?
 
     enum CodingKeys: String, CodingKey {
-        case id, name, distance, type
+        case id, name, description, distance, type
         case movingTime = "moving_time"
         case elapsedTime = "elapsed_time"
         case totalElevationGain = "total_elevation_gain"
@@ -68,6 +69,11 @@ struct StravaActivity: Decodable, Identifiable, Hashable {
 
     var resolvedSportType: String {
         sportType ?? type
+    }
+
+    var trimmedDescription: String? {
+        let text = description?.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
+        return text.isEmpty ? nil : text
     }
 }
 

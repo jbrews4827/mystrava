@@ -98,7 +98,12 @@ struct ContentView: View {
                 } else {
                     LazyVGrid(columns: [GridItem(.adaptive(minimum: 280), spacing: 16)], spacing: 16) {
                         ForEach(store.activities) { activity in
-                            ActivityCardView(activity: activity)
+                            NavigationLink {
+                                ActivityDetailView(activity: activity)
+                            } label: {
+                                ActivityCardView(activity: activity)
+                            }
+                            .buttonStyle(.plain)
                         }
                     }
                 }

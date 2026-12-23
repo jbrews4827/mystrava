@@ -76,6 +76,7 @@ struct ActivityCardView: View {
         activity: StravaActivity(
             id: 1,
             name: "아침 한강 러닝",
+            description: "훈련부하 82\n오늘은 초반을 참고 후반 페이스를 유지했습니다.",
             distance: 9920,
             movingTime: 2967,
             elapsedTime: 3100,

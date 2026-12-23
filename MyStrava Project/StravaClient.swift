@@ -45,6 +45,24 @@ final class StravaClient {
         }
     }
 
+    func activity(id: Int) async throws -> StravaActivity {
+        let tokens = try await validTokens()
+        guard let url = URL(string: "https://www.strava.com/api/v3/activities/\(id)") else {
+            throw StravaAPIError.message("스트라바 활동 주소를 만들지 못했습니다.")
+        }
+
+        var request = URLRequest(url: url)
+        request.setValue("Bearer \(tokens.accessToken)", forHTTPHeaderField: "Authorization")
+        let (data, response) = try await URLSession.shared.data(for: request)
+        try throwIfNeeded(response: response, data: data)
+
+        do {
+            return try decoder.decode(StravaActivity.self, from: data)
+        } catch {
+            throw StravaAPIError.decoding
+        }
+    }
+
     private func validTokens() async throws -> StravaTokens {
         guard var tokens = try loadTokens() else { throw StravaAPIError.notConnected }
         if tokens.isFresh { return tokens }
